@@ -1,0 +1,348 @@
+:root {
+  --bg: #efe6d8;
+  --ink: #221c18;
+  --muted: #6d645b;
+  --surface: #fffdf9;
+  --line: #eadfd2;
+  --accent: #1b6b56;
+  --accent-dark: #145243;
+  --pending: #9a4d12;
+  --done: #1b6b56;
+  --danger: #9f2942;
+  --shadow: 0 24px 60px rgba(72, 46, 22, 0.14);
+  --radius: 22px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Figtree", "Segoe UI", sans-serif;
+  background:
+    radial-gradient(circle at top left, #f7f1e6 0%, transparent 42%),
+    radial-gradient(circle at bottom right, #d9c7ae 0%, transparent 36%),
+    var(--bg);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.app {
+  width: min(720px, calc(100% - 32px));
+  margin: 48px auto;
+  padding: 32px 28px 28px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 32px;
+  box-shadow: var(--shadow);
+}
+
+.header h1 {
+  margin: 6px 0 8px;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+}
+
+.eyebrow,
+.subtitle,
+.stat-label,
+.empty {
+  color: var(--muted);
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.subtitle {
+  margin: 0 0 24px;
+  font-size: 1.05rem;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.stat {
+  padding: 16px 14px;
+  border-radius: 18px;
+  background: #f6f1e8;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(72, 46, 22, 0.08);
+}
+
+.stat-pending {
+  background: #f8efe4;
+}
+
+.stat-done {
+  background: #e8f3ee;
+}
+
+.stat-value {
+  display: block;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.9rem;
+  line-height: 1;
+}
+
+.stat-label {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.stat-pending .stat-value {
+  color: var(--pending);
+}
+
+.stat-done .stat-value {
+  color: var(--done);
+}
+
+.composer {
+  display: flex;
+  gap: 10px;
+}
+
+.composer input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1.5px solid #e4d8c8;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.composer input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(27, 107, 86, 0.14);
+}
+
+.composer button,
+.filter,
+.delete {
+  border: 0;
+  cursor: pointer;
+}
+
+.composer button {
+  padding: 0 18px;
+  border-radius: 14px;
+  background: var(--accent);
+  color: #f7fff9;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.composer button:hover {
+  background: var(--accent-dark);
+  transform: translateY(-1px);
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin: 18px 0 14px;
+  padding: 6px;
+  border-radius: 16px;
+  background: #f4eee6;
+}
+
+.filter {
+  flex: 1;
+  padding: 10px 8px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.filter:hover {
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.filter.active {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 6px 16px rgba(72, 46, 22, 0.08);
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 14px;
+  border: 1px solid #efe6da;
+  border-radius: 16px;
+  background: #fff;
+  animation: rise 0.28s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.task:hover {
+  transform: translateY(-2px);
+  border-color: #e2d3c1;
+  box-shadow: 0 12px 24px rgba(72, 46, 22, 0.08);
+}
+
+.task label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.task input {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  flex: 0 0 22px;
+  border: 1.5px solid #c9bbaa;
+  border-radius: 7px;
+  background: #fff;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.task input:hover {
+  border-color: var(--accent);
+  transform: scale(1.05);
+}
+
+.task input:checked {
+  border-color: var(--accent);
+  background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round' d='M3.2 8.2 6.4 11.4 12.8 4.6'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+.task-text {
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.task.completed .task-text {
+  color: #8a8076;
+  text-decoration: line-through;
+}
+
+.delete {
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: #f8ecee;
+  color: var(--danger);
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.delete:hover {
+  background: var(--danger);
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.empty {
+  margin: 18px 4px 6px;
+  text-align: center;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(27, 107, 86, 0.35);
+  outline-offset: 2px;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .app {
+    width: min(100% - 20px, 720px);
+    margin: 16px auto 24px;
+    padding: 22px 16px 18px;
+    border-radius: 24px;
+  }
+
+  .stats {
+    gap: 8px;
+  }
+
+  .stat {
+    padding: 12px 10px;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .composer {
+    flex-direction: column;
+  }
+
+  .composer button {
+    min-height: 48px;
+  }
+
+  .task {
+    align-items: flex-start;
+  }
+
+  .delete {
+    margin-top: 1px;
+  }
+}
